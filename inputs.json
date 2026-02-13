@@ -1,0 +1,2446 @@
+[
+  {
+    "value": {
+      "items": [
+        "React"
+      ],
+      "context": "Enterprise"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "React"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Enterprise"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "React"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Enterprise"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "React"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Enterprise"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Django"
+      ],
+      "context": "Web"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Django"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Web"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Django"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Web"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Django"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Web"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "FastAPI"
+      ],
+      "context": "API"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "FastAPI"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "API"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "FastAPI"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "API"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "FastAPI"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "API"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Express"
+      ],
+      "context": "Node"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Express"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Express"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Express"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "PostgreSQL"
+      ],
+      "context": "Database"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "PostgreSQL"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Database"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "PostgreSQL"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Database"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "PostgreSQL"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Database"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "NumPy"
+      ],
+      "context": "Science"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "NumPy"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Science"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "NumPy"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Science"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "NumPy"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Science"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Angular"
+      ],
+      "context": "Frontend"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Angular"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Angular"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Angular"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Vue"
+      ],
+      "context": "Frontend"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Vue"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Vue"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Vue"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Svelte"
+      ],
+      "context": "Frontend"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Svelte"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Svelte"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Svelte"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Frontend"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        "Koa"
+      ],
+      "context": "Node"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Koa"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Koa"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "Koa"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Node"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        [
+          "Lodash",
+          "Version 4.17.x released 2016",
+          "Breaking changes: No major version bumps since v4",
+          "Deprecation: Limited migration support",
+          "Philosophy: Stability over innovation"
+        ]
+      ],
+      "context": "Utility"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Lodash\", \"Version 4.17.x released 2016\", \"Breaking changes: No major version bumps since v4\", \"Deprecation: Limited migration support\", \"Philosophy: Stability over innovation\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Utility"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Lodash\", \"Version 4.17.x released 2016\", \"Breaking changes: No major version bumps since v4\", \"Deprecation: Limited migration support\", \"Philosophy: Stability over innovation\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Utility"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Lodash\", \"Version 4.17.x released 2016\", \"Breaking changes: No major version bumps since v4\", \"Deprecation: Limited migration support\", \"Philosophy: Stability over innovation\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Utility"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "items": [
+        [
+          "Rust ecosystem"
+        ]
+      ],
+      "context": "Systems"
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing SEMANTIC VERSIONING ADHERENCE AND CONTRACT TRUSTWORTHINESS.\n\nEvaluate whether this library's version numbers are reliable promises about backward compatibility. Consider:\n- Does the library follow semantic versioning (breaking changes only in major versions)?\n- Are version numbers trustworthy signals or do breaking changes slip into minor/patch releases?\n- What is the pattern of major version frequency?\n- Does the library's versioning discipline match its production adoption status?\n- Is there an explicit, documented semver policy?\n\nBased on the evidence, assess the overall trustworthiness of the version contract.\n\nYou must choose between four trust profiles provided."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for semantic versioning adherence:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Rust ecosystem\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Systems"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Broken Contract: This library demonstrates poor semantic versioning discipline. Breaking changes appear in minor or patch releases; there is no formal semver policy; version numbers are unreliable signals. The library may hide behind 0.x versioning despite widespread production use. Users cannot trust that updating to 2.3.2 or 2.4.0 will be safe."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-LOW - Inconsistent: This library mostly follows semver but with occasional lapses. A formal policy exists but is not consistently honored. Breaking changes are rare in minor/patch releases but do happen. Version numbers are mostly trustworthy but with notable exceptions that undermine confidence."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Generally Reliable: This library maintains strong semver adherence with formal documented policy. Breaking changes are confined to major versions with rare or no exceptions. Major versions occur every 1-3 years, showing a stable release pattern. Version numbers are dependable signals that users can rely on."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Strict Contract: This library demonstrates exemplary semantic versioning discipline. Breaking changes appear only in major versions, with flawless or near-flawless adherence. Formal documented policy is in place and consistently followed. Major versions are rare (every 2-5+ years), each representing genuine paradigm shifts. Version numbers are dependable promises that users can build long-term plans around."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.33 * output['scores'][1] + 0.66 * output['scores'][2] + 1.0 * output['scores'][3]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing DEPRECATION AND MIGRATION SUPPORT INFRASTRUCTURE.\n\nEvaluate the quality and depth of support the library provides when breaking changes occur. Consider:\n- Does a formal, documented deprecation policy exist with clear timelines?\n- Are runtime deprecation warnings emitted when developers use deprecated APIs?\n- What is the quality of migration guides (absent, vague, detailed, automated)?\n- Are codemods or automated migration tools provided?\n- Are breaking changes announced in advance (RFCs, beta releases)?\n- How much engineering work does the library do for its users vs. forcing users to figure it out?\n\nBased on the evidence, assess the library's investment in supporting its users through changes."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for deprecation and migration support:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Rust ecosystem\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Systems"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Minimal Support: This library provides almost no support for users managing breaking changes. There is no formal deprecation policy. Breaking changes are shipped with no migration documentation or simply vague changelog entries. No runtime warnings alert users to deprecated APIs. Users must reverse-engineer the changes or abandon the library."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "LOW-MODERATE - Basic Documentation: This library has a deprecation policy but it is not formalized or consistently applied. Basic written migration guides exist but lack detailed examples or rationale. Runtime warnings may be absent or unclear. Advance notice of changes is limited."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Solid Support: This library maintains a formal, documented deprecation policy with clear timelines. Comprehensive migration guides exist with code examples. Some runtime warnings are emitted. Planned breaking changes are announced in advance. The library takes user pain into account."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE-HIGH - Strong Infrastructure: This library demonstrates strong commitment to supporting users through changes. Formal deprecation policy with timelines is documented and followed. Excellent migration guides with detailed examples. Clear, actionable runtime deprecation warnings. Compatibility layers allow gradual migration. Major changes go through an RFC process."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Complete Support: This library provides comprehensive support for managing changes. Automated codemods transform user code automatically. Formal deprecation policy with long timelines (6+ months). Comprehensive migration guides with multiple examples. Detailed runtime warnings with clear removal timelines. Compatibility shims allow gradual migration. Community engagement through RFCs and beta releases."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.25 * output['scores'][1] + 0.5 * output['scores'][2] + 0.75 * output['scores'][3] + 1.0 * output['scores'][4]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluating API library design, specifically assessing BREAKING CHANGE FREQUENCY, COMMUNICATION PHILOSOPHY, AND VERSION SUPPORT.\n\nEvaluate the overall pattern of disruption, the quality of communication around changes, and the philosophy the library reveals through its practices. Consider:\n- How frequently are major versions released? (Healthy: every 2-5 years; Unhealthy: every few months)\n- What is the quality of release notes? (Vague vs. detailed, categorical vs. mixed)\n- Are breaking changes announced in advance, or dropped as surprises?\n- Are previous major versions supported with security patches?\n- Does the library reveal 'stability as a core value' or 'move fast and break things'?\n- How does this library's stability match the user's adoption context?\n\nBased on the evidence, assess the overall disruption pattern and philosophy."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate this library for breaking change frequency and communication:\n\n"
+              },
+              {
+                "type": "text",
+                "text": "[\"Rust ecosystem\"]"
+              },
+              {
+                "type": "text",
+                "text": "\n\nAdoption Context: "
+              },
+              {
+                "type": "text",
+                "text": "Systems"
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Disruptive & Reactive: This library exhibits frequent disruption. Major versions ship every few months to a year. Release notes mix breaking changes with minor fixes without clear categorization. Changes are often surprises announced only at release time. Previous versions are abandoned immediately. User complaints are met defensively. Philosophy treats stability as an obstacle to innovation."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "MODERATE - Disciplined but Imperfect: This library ships major versions every 1-2 years, showing reasonable discipline. Release notes are decent but could include more rationale and examples. Some advance notice happens through changelogs. Previous major versions receive some support. Philosophy is neutral toward stability — not hostile but not enthusiastically committed."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Stable & Proactive: This library demonstrates exemplary stability discipline. Major versions are rare (every 2-5+ years). Release notes are excellent with clear categorization, rationale, and before/after examples. Advance communication is proactive through RFCs and public roadmaps. Previous major versions are supported for years. Philosophy clearly treats stability as a core value. Evidence of careful initial API design."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "(0.0 * output['scores'][0] + 0.5 * output['scores'][1] + 1.0 * output['scores'][2]) / sum(output['scores']) if sum(output['scores']) > 0 else 0.5"
+        }
+      }
+    ],
+    "outputLength": null
+  }
+]
